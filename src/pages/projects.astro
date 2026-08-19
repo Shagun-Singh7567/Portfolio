@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = [
+  {
+    title: 'JustTrack v2',
+    monogram: 'JT',
+    seal: 'var(--brass)',
+    description:
+      'A full-stack budget tracker with its own ledger aesthetic. Spring Boot and JPA/Hibernate on the backend, JWT-based auth and scoped user data, a PostgreSQL store, and a React/Vite frontend with theme and currency preferences that persist per user. Deployed on Render.',
+    tags: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'React', 'Vite'],
+    repo: 'https://github.com/Shagun-Singh7567/Just-Track-v2',
+    live: 'https://just-track-v2.vercel.app/',
+  },
+  {
+    title: 'A second project, in progress',
+    monogram: '?',
+    seal: 'var(--sage)',
+    status: 'sketching it out',
+    description:
+      'Every good notebook has a half-finished page. This slot is reserved for the next build — something distinct from a CRUD app, still taking shape.',
+    tags: ['Coming soon'],
+  },
+];
+---
+<Layout title="Projects — S." description="Things I have built and am building.">
+  <section class="wrap page-head reveal">
+    <span class="eyebrow">the work</span>
+    <h1>Projects</h1>
+    <p class="lede">
+      Systems I've built end to end — schema to interface — plus whatever
+      is currently open in a terminal somewhere.
+    </p>
+  </section>
+
+  <section class="wrap grid">
+    {projects.map((p) => <ProjectCard {...p} />)}
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 5rem 0 2.5rem;
+    max-width: 620px;
+  }
+  .page-head h1 { font-size: clamp(2.2rem, 5vw, 3rem); font-style: italic; }
+  .lede { font-size: 1rem; }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    padding-bottom: 6rem;
+  }
+</style>

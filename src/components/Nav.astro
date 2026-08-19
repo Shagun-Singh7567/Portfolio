@@ -1,0 +1,105 @@
+---
+import MoonPhase from './MoonPhase.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const items = [
+  { href: '/', label: 'Home', phase: 'new' as const },
+  { href: '/projects', label: 'Projects', phase: 'waxing' as const },
+  { href: '/blog', label: 'Blog', phase: 'full' as const },
+];
+---
+<header class="nav-wrap">
+  <div class="wrap nav-inner">
+    <a href="/" class="mark">
+      <span class="mark-glyph">✦</span>
+      <span class="mark-text">Shagun Singh</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="tabs">
+        {items.map((item) => {
+          const isActive = path === item.href;
+          return (
+            <li>
+              <a href={item.href} class:list={['tab', { active: isActive }]} aria-current={isActive ? 'page' : undefined}>
+                <MoonPhase phase={item.phase} active={isActive} bg="var(--ink)" size={15} />
+                <span>{item.label}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav-wrap {
+    border-bottom: 1px solid var(--ink-line);
+    background: linear-gradient(180deg, var(--ink) 0%, rgba(23,18,14,0.92) 100%);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .mark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35em;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--paper);
+  }
+  .mark-glyph {
+    color: var(--rust);
+    font-size: 0.9em;
+  }
+
+  .tabs {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+    color: var(--paper-dim);
+    padding: 0.55em 1.1em;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .tab:hover {
+    color: var(--paper);
+    border-color: var(--ink-line);
+  }
+  .tab.active {
+    color: var(--brass);
+    border-color: var(--brass-dim);
+    background: rgba(201, 160, 80, 0.06);
+  }
+
+  @media (max-width: 560px) {
+    .nav-inner { flex-direction: column; gap: 14px; }
+    .tabs { gap: 2px; }
+    .tab span { display: none; }
+    .tab { padding: 0.6em 0.7em; }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+// A small arc of moons, waxing toward full at the peak and waning back down —
+// same phase-language as the nav, used here as the hero's quiet flourish
+// instead of a generic decorative element.
+interface Props {
+  width?: number;
+  class?: string;
+}
+const { width = 300, class: className = '' } = Astro.props;
+
+const n = 7;
+const points = Array.from({ length: n }, (_, i) => {
+  const t = i / (n - 1);
+  const x = 10 + t * (400 - 20);
+  const y = 58 - 44 * Math.sin(Math.PI * t);
+  const illum = i <= 3 ? i / 3 : (n - 1 - i) / 3; // 0 -> 1 -> 0
+  const r = 2.6 + illum * 3.6;
+  const opacity = 0.18 + illum * 0.82;
+  return { x, y, r, opacity };
+});
+---
+<svg
+  class={className}
+  viewBox="0 0 400 70"
+  width={width}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <path
+    d="M10,58 Q200,-18 390,58"
+    stroke="var(--brass-dim)"
+    stroke-width="0.8"
+    stroke-dasharray="1 7"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+  {points.map((p) => (
+    <circle cx={p.x} cy={p.y} r={p.r} fill="var(--brass)" opacity={p.opacity} />
+  ))}
+</svg>

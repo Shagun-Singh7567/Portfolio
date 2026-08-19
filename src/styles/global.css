@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap');
+
+:root {
+  /* ---- color tokens ---- */
+  --ink: #17120e;          /* base background, warm near-black */
+  --ink-soft: #1f1812;     /* card / panel background */
+  --ink-line: #2c231b;     /* hairline borders on ink */
+  --paper: #ece2d0;        /* primary text, warm bone */
+  --paper-dim: #a89a84;    /* secondary text */
+  --wine: #6e2f42;         /* deep plum accent */
+  --wine-bright: #9a4560;  /* plum, brighter for hover */
+  --rust: #a85d3b;         /* burnt terracotta accent */
+  --brass: #c9a050;        /* aged gold accent */
+  --brass-dim: #8a7239;    /* muted gold for hairlines */
+  --sage: #71805f;         /* dusty sage, tertiary accent */
+
+  --font-display: 'Fraunces', 'Iowan Old Style', serif;
+  --font-body: 'Work Sans', 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --container: 920px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--ink);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ---- ambient texture: paper grain + vignette, sits behind everything ---- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(110, 47, 66, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(168, 93, 59, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(113, 128, 95, 0.08), transparent 60%);
+}
+
+main, header, footer { position: relative; z-index: 1; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--paper);
+  margin: 0 0 0.5em;
+  letter-spacing: 0.01em;
+}
+
+p { margin: 0 0 1em; color: var(--paper-dim); }
+
+a {
+  color: var(--brass);
+  text-decoration: none;
+}
+
+.wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---- hairline dotted divider, used like a stitched journal thread ---- */
+.thread {
+  border: none;
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--brass-dim) 40%, transparent 40%);
+  background-size: 10px 1px;
+  opacity: 0.6;
+  margin: 3rem 0;
+}
+
+.eyebrow {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--rust);
+  display: inline-block;
+  transform: rotate(-1.5deg);
+  margin-bottom: 0.4em;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  padding: 0.3em 0.8em;
+  margin: 0 0.4em 0.4em 0;
+  background: rgba(113, 128, 95, 0.06);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--brass);
+  border: none;
+  border-radius: 3px;
+  padding: 0.75em 1.5em;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 0 0 rgba(201, 160, 80, 0);
+}
+.btn:hover {
+  background: #dcb469;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 160, 80, 0.18);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid var(--brass-dim);
+  border-radius: 3px;
+  padding: 0.7em 1.4em;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+/* ---- scroll reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+::selection { background: var(--wine); color: var(--paper); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 6px; }

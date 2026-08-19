@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<Layout title="Blog — S." description="Field notes on DSA, databases, and whatever broke this week.">
+  <section class="wrap page-head reveal">
+    <span class="eyebrow">field notes</span>
+    <h1>Blog</h1>
+    <p class="lede">
+      Mostly DSA problems I've worked through, occasional detours into
+      whatever coursework is currently fighting me back.
+    </p>
+  </section>
+
+  <section class="wrap entries">
+    {posts.length === 0 && (
+      <p class="empty reveal">Nothing written yet — first entry coming soon.</p>
+    )}
+
+    {posts.map((post) => (
+      <a href={`/blog/${post.slug}`} class="entry reveal">
+        <div class="entry-date">
+          <span class="hand">{dateFmt(post.data.date)}</span>
+        </div>
+        <div class="entry-body">
+          <h2>{post.data.title}</h2>
+          <p>{post.data.excerpt}</p>
+          <div class="entry-meta">
+            {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+            {post.data.readTime && <span class="read-time">{post.data.readTime}</span>}
+          </div>
+        </div>
+      </a>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: 5rem 0 2.5rem;
+    max-width: 620px;
+  }
+  .page-head h1 { font-size: clamp(2.2rem, 5vw, 3rem); font-style: italic; }
+  .lede { font-size: 1rem; }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 6rem;
+  }
+
+  .empty { color: var(--paper-dim); font-style: italic; }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1.5rem;
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--ink-line);
+    transition: padding-left 0.3s ease;
+  }
+  .entry:last-child { border-bottom: 1px solid var(--ink-line); }
+  .entry:hover { padding-left: 0.4rem; }
+
+  .entry-date { padding-top: 0.2em; }
+  .hand {
+    font-family: var(--font-hand);
+    font-size: 1.3rem;
+    color: var(--rust);
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+
+  .entry-body h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.3em;
+    transition: color 0.25s ease;
+  }
+  .entry:hover .entry-body h2 { color: var(--brass); }
+
+  .entry-body p { font-size: 0.94rem; margin-bottom: 0.7em; }
+
+  .entry-meta { display: flex; align-items: center; gap: 0.6em; flex-wrap: wrap; }
+  .read-time { font-size: 0.78rem; color: var(--paper-dim); opacity: 0.7; }
+
+  @media (max-width: 560px) {
+    .entry { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+</style>

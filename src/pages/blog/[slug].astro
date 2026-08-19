@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const dateFmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<Layout title={`${post.data.title} — S.`} description={post.data.excerpt}>
+  <article class="wrap post">
+    <a href="/blog" class="back reveal">← Back to all entries</a>
+
+    <header class="post-head reveal">
+      <span class="hand-date">{dateFmt(post.data.date)}</span>
+      <h1>{post.data.title}</h1>
+      <div class="entry-meta">
+        {post.data.tags.map((t: string) => <span class="tag">{t}</span>)}
+        {post.data.readTime && <span class="read-time">{post.data.readTime}</span>}
+      </div>
+    </header>
+
+    <hr class="thread" />
+
+    <div class="prose reveal">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post {
+    max-width: 680px;
+    padding-top: 4rem;
+    padding-bottom: 6rem;
+  }
+  .back {
+    display: inline-block;
+    font-size: 0.86rem;
+    color: var(--paper-dim);
+    margin-bottom: 2.5rem;
+  }
+  .back:hover { color: var(--brass); }
+
+  .post-head h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-style: italic;
+    margin: 0.3em 0 0.5em;
+  }
+  .hand-date {
+    font-family: var(--font-hand);
+    font-size: 1.25rem;
+    color: var(--rust);
+  }
+  .entry-meta { display: flex; align-items: center; gap: 0.6em; flex-wrap: wrap; }
+  .read-time { font-size: 0.78rem; color: var(--paper-dim); opacity: 0.7; }
+
+  .prose {
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+  .prose :global(h2) {
+    font-size: 1.35rem;
+    font-style: italic;
+    margin-top: 2em;
+  }
+  .prose :global(p) { color: var(--paper); }
+  .prose :global(a) { border-bottom: 1px solid var(--brass-dim); }
+</style>

@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Moonarc from '../components/Moonarc.astro';
+---
+<Layout title="Shagun Singh — Portfolio" description="B.Tech CSE student building full-stack systems, one problem at a time.">
+  <section class="hero">
+
+    <div class="wrap hero-inner">
+      <span class="eyebrow">currently building, currently learning</span>
+      <h1 class="name">Shagun Singh</h1>
+      <p class="role">B.Tech, Computer Science &amp; Engineering — VIT Bhopal</p>
+
+      <p class="bio">
+        I build full-stack applications end to end — from schema design
+        and auth to the last pixel of the interface — and write about the
+        data structures and algorithms behind them along the way.
+      </p>
+
+      <div class="cta-row">
+        <a href="/projects" class="btn">See the work</a>
+        <a href="/blog" class="btn-ghost">Read the blog</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quals wrap">
+    <div class="quals-grid">
+      <div class="qual reveal">
+        <h3>Education</h3>
+        <p class="qual-line">B.Tech, Computer Science &amp; Engineering</p>
+        <p class="qual-sub">VIT Bhopal University · 2025 – 2029 (Current CGPA: 9.23)</p>
+      </div>
+
+      <div class="qual reveal">
+        <h3>Stack</h3>
+        <p class="qual-line">Java · Spring Boot · React · PostgreSQL</p>
+        <p class="qual-sub">Also comfortable in Python, C++, and SQL</p>
+      </div>
+
+      <div class="qual reveal">
+        <h3>Focus</h3>
+        <p class="qual-line">Full-stack systems &amp; applied algorithms</p>
+        <p class="qual-sub">JWT auth, relational design, DSA practice</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact wrap reveal">
+    <p class="contact-line">
+      Get in touch —
+      <a href="mailto:you@example.com">shagundun@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Shagun-Singh7567" target="_blank" rel="noreferrer">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/shagunsingh-dev/" target="_blank" rel="noreferrer">LinkedIn</a>
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 7rem 0 5rem;
+    overflow: hidden;
+  }
+
+  .sprig {
+    position: absolute;
+    width: 90px;
+    height: auto;
+    opacity: 0.35;
+    top: -10px;
+  }
+  .sprig-left { left: 4%; transform: rotate(-14deg); }
+  .sprig-right { right: 4%; transform: rotate(14deg) scaleX(-1); top: 10px; }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 640px;
+  }
+
+  .name {
+    font-size: clamp(2.8rem, 8vw, 4.6rem);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.05;
+    margin: 0.15em 0 0.25em;
+  }
+
+  .role {
+    font-family: var(--font-body);
+    font-size: 1.02rem;
+    color: var(--brass);
+    letter-spacing: 0.02em;
+    margin-bottom: 1.6em;
+  }
+
+  .bio {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 1.8rem;
+    flex-wrap: wrap;
+  }
+
+  .quals {
+    padding: 1rem 28px 4rem;
+  }
+
+  .quals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .qual h3 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+    font-family: var(--font-body);
+    font-weight: 600;
+    margin-bottom: 0.7em;
+  }
+  .qual-line {
+    color: var(--paper);
+    font-size: 1rem;
+    margin-bottom: 0.3em;
+  }
+  .qual-sub {
+    font-size: 0.86rem;
+    color: var(--paper-dim);
+    margin: 0;
+  }
+
+  .contact {
+    padding-bottom: 5rem;
+    text-align: center;
+  }
+  .contact-line {
+    font-size: 0.92rem;
+    color: var(--paper-dim);
+  }
+  .contact-line a { color: var(--paper); border-bottom: 1px solid var(--brass-dim); }
+  .contact-line a:hover { color: var(--brass); }
+
+  @media (max-width: 720px) {
+    .quals-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .sprig { width: 60px; }
+    .hero { padding: 5rem 0 3rem; }
+  }
+</style>
